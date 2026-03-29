@@ -1,0 +1,222 @@
+-- Made by SimbaTeam
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local UICorner = Instance.new("UICorner")
+local UIStroke = Instance.new("UIStroke")
+local Title = Instance.new("TextLabel")
+local ChiliEmoji = Instance.new("TextLabel")
+local FireEmoji = Instance.new("TextLabel")
+local CopyButton = Instance.new("TextButton")
+local ButtonCorner = Instance.new("UICorner")
+local StatusLabel = Instance.new("TextLabel")
+local FooterLabel = Instance.new("TextLabel")
+local UIGradient = Instance.new("UIGradient")
+local Glow = Instance.new("ImageLabel")
+local CloseButton = Instance.new("TextButton")
+local OpenButton = Instance.new("TextButton")
+local OpenCorner = Instance.new("UICorner")
+local OpenStroke = Instance.new("UIStroke")
+
+ScreenGui.Parent = game.CoreGui
+ScreenGui.Name = "Simba_Draggable_Mirror_V6"
+ScreenGui.ResetOnSpawn = false
+
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(5, 5, 5)
+MainFrame.Position = UDim2.new(0.5, -225, 0.5, -150)
+MainFrame.Size = UDim2.new(0, 450, 0, 300)
+MainFrame.BorderSizePixel = 0
+MainFrame.Visible = true
+
+UICorner.CornerRadius = UDim.new(0, 20)
+UICorner.Parent = MainFrame
+
+Glow.Name = "Glow"
+Glow.Parent = MainFrame
+Glow.BackgroundTransparency = 1
+Glow.Position = UDim2.new(0, -30, 0, -30)
+Glow.Size = UDim2.new(1, 60, 1, 60)
+Glow.Image = "rbxassetid://1316045217"
+Glow.ImageColor3 = Color3.fromRGB(255, 0, 0)
+Glow.ImageTransparency = 0.5
+
+UIStroke.Parent = MainFrame
+UIStroke.Thickness = 4
+UIStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+
+UIGradient.Color = ColorSequence.new{
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 0, 0)),
+	ColorSequenceKeypoint.new(0.5, Color3.fromRGB(0, 150, 255)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 0, 0))
+}
+UIGradient.Parent = UIStroke
+
+Title.Parent = MainFrame
+Title.BackgroundTransparency = 1
+Title.Position = UDim2.new(0, 0, 0.05, 0)
+Title.Size = UDim2.new(1, 0, 0, 50)
+Title.Font = Enum.Font.GothamBlack
+Title.Text = "BY: سمبا الحراق"
+Title.TextColor3 = Color3.fromRGB(255, 0, 0)
+Title.TextSize = 35
+
+ChiliEmoji.Parent = MainFrame
+ChiliEmoji.BackgroundTransparency = 1
+ChiliEmoji.Position = UDim2.new(0.82, 0, 0.05, 0)
+ChiliEmoji.Size = UDim2.new(0, 40, 0, 50)
+ChiliEmoji.Text = "🌶️"
+ChiliEmoji.TextSize = 30
+
+FireEmoji.Parent = MainFrame
+FireEmoji.BackgroundTransparency = 1
+FireEmoji.Position = UDim2.new(0.08, 0, 0.05, 0)
+FireEmoji.Size = UDim2.new(0, 40, 0, 50)
+FireEmoji.Text = "🔥"
+FireEmoji.TextSize = 30
+
+CloseButton.Name = "CloseButton"
+CloseButton.Parent = MainFrame
+CloseButton.BackgroundTransparency = 1
+CloseButton.Position = UDim2.new(0.92, 0, 0.02, 0)
+CloseButton.Size = UDim2.new(0, 30, 0, 30)
+CloseButton.Font = Enum.Font.GothamBold
+CloseButton.Text = "X"
+CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseButton.TextSize = 20
+
+StatusLabel.Parent = MainFrame
+StatusLabel.BackgroundTransparency = 1
+StatusLabel.Position = UDim2.new(0.1, 0, 0.35, 0)
+StatusLabel.Size = UDim2.new(0.8, 0, 0, 30)
+StatusLabel.Font = Enum.Font.Code
+StatusLabel.Text = "😈😉"
+StatusLabel.TextColor3 = Color3.fromRGB(0, 255, 255)
+StatusLabel.TextSize = 22
+
+CopyButton.Name = "CopyButton"
+CopyButton.Parent = MainFrame
+CopyButton.BackgroundColor3 = Color3.fromRGB(40, 0, 0)
+CopyButton.Position = UDim2.new(0.1, 0, 0.5, 0)
+CopyButton.Size = UDim2.new(0.8, 0, 0, 75)
+CopyButton.Font = Enum.Font.GothamBlack
+CopyButton.Text = "إبدأ النسخ"
+CopyButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+CopyButton.TextSize = 24
+
+ButtonCorner.CornerRadius = UDim.new(0, 15)
+ButtonCorner.Parent = CopyButton
+
+FooterLabel.Parent = MainFrame
+FooterLabel.BackgroundTransparency = 1
+FooterLabel.Position = UDim2.new(0, 0, 0.85, 0)
+FooterLabel.Size = UDim2.new(1, 0, 0, 40)
+FooterLabel.Font = Enum.Font.GothamBold
+FooterLabel.Text = "سمبا عاد للانتقام "
+FooterLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+FooterLabel.TextSize = 24
+
+OpenButton.Name = "OpenButton"
+OpenButton.Parent = ScreenGui
+OpenButton.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+OpenButton.Position = UDim2.new(0, 15, 0.5, -20)
+OpenButton.Size = UDim2.new(0, 130, 0, 45)
+OpenButton.Font = Enum.Font.GothamBold
+OpenButton.Text = "فتح الفريم 🌶️"
+OpenButton.TextColor3 = Color3.fromRGB(255, 0, 0)
+OpenButton.TextSize = 18
+OpenButton.Visible = false
+
+OpenCorner.CornerRadius = UDim.new(0, 10)
+OpenCorner.Parent = OpenButton
+OpenStroke.Parent = OpenButton
+OpenStroke.Thickness = 2
+OpenStroke.Color = Color3.fromRGB(255, 0, 0)
+
+local userInputService = game:GetService("UserInputService")
+local dragging, dragInput, dragStart, startPos
+
+local function update(input)
+	local delta = input.Position - dragStart
+	MainFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+end
+
+MainFrame.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		dragging = true
+		dragStart = input.Position
+		startPos = MainFrame.Position
+		input.Changed:Connect(function()
+			if input.UserInputState == Enum.UserInputState.End then
+				dragging = false
+			end
+		end)
+	end
+end)
+
+MainFrame.InputChanged:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+		dragInput = input
+	end
+end)
+
+userInputService.InputChanged:Connect(function(input)
+	if input == dragInput and dragging then
+		update(input)
+	end
+end)
+
+task.spawn(function()
+	while true do
+		for i = 0, 1, 0.01 do
+			local color = Color3.fromHSV(i, 0.9, 1)
+			UIStroke.Color = color
+			Glow.ImageColor3 = color
+			OpenStroke.Color = color
+			task.wait(0.03)
+		end
+	end
+end)
+
+CloseButton.MouseButton1Click:Connect(function()
+	MainFrame.Visible = false
+	OpenButton.Visible = true
+end)
+
+OpenButton.MouseButton1Click:Connect(function()
+	MainFrame.Visible = true
+	OpenButton.Visible = false
+end)
+
+CopyButton.MouseButton1Click:Connect(function()
+	CopyButton.Text = "EXTRACTING GEOMETRY..."
+	CopyButton.TextColor3 = Color3.fromRGB(255, 255, 0)
+	StatusLabel.Text = "Status: Mirroring Every Part 100%"
+
+	local params = {
+		RepoConsole = true,
+		SavePlayers = false,
+		SaveLighting = true,
+		SaveTerrain = true,
+		Decompile = true,
+		ShowProgress = true,
+		SaveNilInstances = true,
+		MaxThreads = 20,
+		IsolateScripts = false,
+		FullStream = true,
+		RawGeometry = true,
+		ObjectSettings = {
+			RawMeshes = true,
+			RawImages = true,
+			DisableAutoload = false
+		}
+	}
+
+	if saveinstance then
+		task.spawn(function()
+			pcall(function()
+				saveinstance(params)
+			end)
+		end)
+	end
+end)
