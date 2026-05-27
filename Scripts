@@ -1,0 +1,1171 @@
+-- Made by SimbaTeam
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local CoreGui = game:GetService("CoreGui")
+local UserInputService = game:GetService("UserInputService")
+local Lighting = game:GetService("Lighting")
+local TweenService = game:GetService("TweenService")
+local HttpService = game:GetService("HttpService")
+local LocalPlayer = Players.LocalPlayer
+local Camera = workspace.CurrentCamera
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "SimbaHubV5_UltimatePremium"
+ScreenGui.Parent = CoreGui:FindFirstChild("RobloxGui") or (ScreenGui.Parent == nil and LocalPlayer:WaitForChild("PlayerGui"))
+ScreenGui.ResetOnSpawn = false
+
+local ToggleIcon = Instance.new("TextButton")
+ToggleIcon.Name = "SimbaToggleIcon"
+ToggleIcon.Size = UDim2.new(0, 55, 0, 55)
+ToggleIcon.Position = UDim2.new(0, 15, 0, 15)
+ToggleIcon.BackgroundColor3 = Color3.fromRGB(20, 4, 4)
+ToggleIcon.Font = Enum.Font.GothamBold
+ToggleIcon.Text = "🦁"
+ToggleIcon.TextColor3 = Color3.fromRGB(255, 0, 0)
+ToggleIcon.TextSize = 28
+ToggleIcon.Visible = false
+ToggleIcon.Parent = ScreenGui
+
+local TCorner = Instance.new("UICorner")
+TCorner.CornerRadius = UDim.new(1, 0)
+TCorner.Parent = ToggleIcon
+
+local TStroke = Instance.new("UIStroke")
+TStroke.Thickness = 2
+TStroke.Color = Color3.fromRGB(255, 0, 0)
+TStroke.Parent = ToggleIcon
+
+local currentBackgroundSound = nil
+local function playAudioID(id)
+if currentBackgroundSound then
+currentBackgroundSound:Stop()
+currentBackgroundSound:Destroy()
+currentBackgroundSound = nil
+end
+if id and id ~= "" then
+currentBackgroundSound = Instance.new("Sound")
+currentBackgroundSound.SoundId = "rbxassetid://" .. tostring(id)
+currentBackgroundSound.Volume = 2
+currentBackgroundSound.Looped = true
+currentBackgroundSound.Parent = workspace
+currentBackgroundSound:Play()
+end
+end
+
+local function stopAudio()
+if currentBackgroundSound then
+currentBackgroundSound:Stop()
+currentBackgroundSound:Destroy()
+currentBackgroundSound = nil
+end
+end
+
+local function createBillboard()
+local character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+local head = character:WaitForChild("Head", 5)
+if head and not head:FindFirstChild("SimbaTag") then
+local bbg = Instance.new("BillboardGui")
+bbg.Name = "SimbaTag"
+bbg.Size = UDim2.new(0, 300, 0, 60)
+bbg.AlwaysOnTop = true
+bbg.StudsOffset = Vector3.new(0, 3.5, 0)
+bbg.Parent = head
+
+	local tl = Instance.new("TextLabel")
+	tl.Size = UDim2.new(1, 0, 1, 0)
+	tl.BackgroundTransparency = 1
+	tl.Font = Enum.Font.GothamBold
+	tl.Text = "سكربت المطور سمبا v.5"
+	tl.TextColor3 = Color3.fromRGB(255, 0, 0)
+	tl.TextSize = 22
+	tl.TextStrokeTransparency = 0
+	tl.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+	tl.Parent = bbg
+end
+end
+
+LocalPlayer.CharacterAdded:Connect(function()
+task.wait(0.5)
+createBillboard()
+end)
+
+local LockFrame = Instance.new("Frame")
+LockFrame.Name = "LockFrame"
+LockFrame.Size = UDim2.new(1, 0, 1, 0)
+LockFrame.BackgroundColor3 = Color3.fromRGB(10, 3, 3)
+LockFrame.Active = true
+LockFrame.Parent = ScreenGui
+
+local LockBG = Instance.new("Frame")
+LockBG.Size = UDim2.new(1, 0, 1, 0)
+LockBG.BackgroundColor3 = Color3.fromRGB(20, 5, 5)
+LockBG.BackgroundTransparency = 0.4
+LockBG.Parent = LockFrame
+
+local LockGradient = Instance.new("UIGradient")
+LockGradient.Color = ColorSequence.new{
+ColorSequenceKeypoint.new(0, Color3.fromRGB(15, 0, 0)),
+ColorSequenceKeypoint.new(1, Color3.fromRGB(45, 0, 0))
+}
+LockGradient.Rotation = 45
+LockGradient.Parent = LockBG
+
+local LockCenterFrame = Instance.new("Frame")
+LockCenterFrame.Size = UDim2.new(0, 420, 0, 380)
+LockCenterFrame.Position = UDim2.new(0.5, -210, 0.5, -190)
+LockCenterFrame.BackgroundColor3 = Color3.fromRGB(15, 5, 5)
+LockCenterFrame.Parent = LockFrame
+
+local LCCorner = Instance.new("UICorner")
+LCCorner.CornerRadius = UDim.new(0, 16)
+LCCorner.Parent = LockCenterFrame
+
+local LCStroke = Instance.new("UIStroke")
+LCStroke.Thickness = 2
+LCStroke.Color = Color3.fromRGB(255, 0, 0)
+LCStroke.Parent = LockCenterFrame
+
+local WelcomeText = Instance.new("TextLabel")
+WelcomeText.Size = UDim2.new(1, 0, 0, 80)
+WelcomeText.Position = UDim2.new(0, 0, 0.05, 0)
+WelcomeText.BackgroundTransparency = 1
+WelcomeText.Font = Enum.Font.GothamBold
+WelcomeText.Text = "اهلا وسهلا بك اضغط على بصمه\nللوصول لسكربت المطور SIMBA V.5\nلينمسن يتنسل الغدر"
+WelcomeText.TextColor3 = Color3.fromRGB(255, 40, 40)
+WelcomeText.TextSize = 20
+WelcomeText.Parent = LockCenterFrame
+
+local FingerprintBtn = Instance.new("TextButton")
+FingerprintBtn.Name = "FingerprintBtn"
+FingerprintBtn.Size = UDim2.new(0, 150, 0, 150)
+FingerprintBtn.Position = UDim2.new(0.5, -75, 0.5, -10)
+FingerprintBtn.BackgroundColor3 = Color3.fromRGB(30, 5, 5)
+FingerprintBtn.Font = Enum.Font.GothamBold
+FingerprintBtn.Text = "☝️"
+FingerprintBtn.TextColor3 = Color3.fromRGB(255, 0, 0)
+FingerprintBtn.TextSize = 65
+FingerprintBtn.Parent = LockCenterFrame
+
+local FCorner = Instance.new("UICorner")
+FCorner.CornerRadius = UDim.new(1, 0)
+FCorner.Parent = FingerprintBtn
+
+local FStroke = Instance.new("UIStroke")
+FStroke.Thickness = 3
+FStroke.Color = Color3.fromRGB(255, 0, 0)
+FStroke.Parent = FingerprintBtn
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 860, 0, 570)
+MainFrame.Position = UDim2.new(0.5, -430, 0.5, -285)
+MainFrame.BackgroundColor3 = Color3.fromRGB(12, 3, 3)
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Visible = false
+MainFrame.Parent = ScreenGui
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 16)
+MainCorner.Parent = MainFrame
+
+local MainStroke = Instance.new("UIStroke")
+MainStroke.Thickness = 2.5
+MainStroke.Color = Color3.fromRGB(255, 0, 0)
+MainStroke.Parent = MainFrame
+
+local TopBar = Instance.new("Frame")
+TopBar.Size = UDim2.new(1, 0, 0, 55)
+TopBar.BackgroundTransparency = 1
+TopBar.Parent = MainFrame
+
+local HubTitle = Instance.new("TextLabel")
+HubTitle.Size = UDim2.new(0, 550, 1, 0)
+HubTitle.Position = UDim2.new(0, 20, 0, 0)
+HubTitle.BackgroundTransparency = 1
+HubTitle.Font = Enum.Font.GothamBold
+HubTitle.Text = "SIMBA TEAM SYSTEM V5 || ARABIC KINGS ULTIMATE"
+HubTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+HubTitle.TextSize = 20
+HubTitle.TextXAlignment = Enum.TextXAlignment.Left
+HubTitle.Parent = TopBar
+
+local WindowControls = Instance.new("Frame")
+WindowControls.Size = UDim2.new(0, 90, 1, 0)
+WindowControls.Position = UDim2.new(1, -100, 0, 0)
+WindowControls.BackgroundTransparency = 1
+WindowControls.Parent = TopBar
+
+local MinimizeBtn = Instance.new("TextButton")
+MinimizeBtn.Size = UDim2.new(0, 35, 0, 35)
+MinimizeBtn.Position = UDim2.new(0, 5, 0, 10)
+MinimizeBtn.BackgroundTransparency = 1
+MinimizeBtn.Font = Enum.Font.GothamBold
+MinimizeBtn.Text = "—"
+MinimizeBtn.TextColor3 = Color3.fromRGB(200, 200, 200)
+MinimizeBtn.TextSize = 18
+MinimizeBtn.Parent = WindowControls
+
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Size = UDim2.new(0, 35, 0, 35)
+CloseBtn.Position = UDim2.new(0, 45, 0, 10)
+CloseBtn.BackgroundTransparency = 1
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.Text = "✕"
+CloseBtn.TextColor3 = Color3.fromRGB(255, 50, 50)
+CloseBtn.TextSize = 22
+CloseBtn.Parent = WindowControls
+
+local Sidebar = Instance.new("ScrollingFrame")
+Sidebar.Size = UDim2.new(0, 230, 1, -75)
+Sidebar.Position = UDim2.new(0, 12, 0, 60)
+Sidebar.BackgroundTransparency = 1
+Sidebar.CanvasSize = UDim2.new(0, 0, 2.2, 0)
+Sidebar.ScrollBarThickness = 3
+Sidebar.ScrollBarImageColor3 = Color3.fromRGB(255, 0, 0)
+Sidebar.Parent = MainFrame
+
+local UIList = Instance.new("UIListLayout")
+UIList.Padding = UDim.new(0, 8)
+UIList.Parent = Sidebar
+
+local Container = Instance.new("Frame")
+Container.Size = UDim2.new(1, -270, 1, -75)
+Container.Position = UDim2.new(0, 255, 0, 60)
+Container.BackgroundTransparency = 1
+Container.Parent = MainFrame
+
+local function createTabFrame(name)
+local f = Instance.new("ScrollingFrame")
+f.Name = name .. "Tab"
+f.Size = UDim2.new(1, 0, 1, 0)
+f.BackgroundTransparency = 1
+f.Visible = false
+f.CanvasSize = UDim2.new(0, 0, 4.5, 0)
+f.ScrollBarThickness = 4
+f.ScrollBarImageColor3 = Color3.fromRGB(255, 0, 0)
+f.Parent = Container
+local list = Instance.new("UIListLayout")
+list.Padding = UDim.new(0, 12)
+list.Parent = f
+return f
+end
+
+local Tabs = {
+Home = createTabFrame("Home"),
+Combat = createTabFrame("Combat"),
+EspTab = createTabFrame("EspTab"),
+Player = createTabFrame("Player"),
+Colors = createTabFrame("Colors"),
+Server = createTabFrame("Server"),
+Annoy = createTabFrame("Annoy"),
+Doors = createTabFrame("Doors"),
+NewTroll = createTabFrame("NewTroll"),
+CloneSkin = createTabFrame("CloneSkin"),
+Codes = createTabFrame("Codes")
+}
+Tabs.Home.Visible = true
+
+local function createMenuButton(text, targetTab)
+local b = Instance.new("TextButton")
+b.Size = UDim2.new(1, -10, 0, 42)
+b.BackgroundColor3 = Color3.fromRGB(28, 6, 6)
+b.Font = Enum.Font.GothamBold
+b.Text = text
+b.TextColor3 = Color3.fromRGB(240, 240, 240)
+b.TextSize = 14
+b.Parent = Sidebar
+
+local c = Instance.new("UICorner")
+c.CornerRadius = UDim.new(0, 8)
+c.Parent = b
+
+local s = Instance.new("UIStroke")
+s.Thickness = 1.2
+s.Color = Color3.fromRGB(150, 0, 0)
+s.Parent = b
+
+b.MouseButton1Click:Connect(function()
+	for _, tab in pairs(Tabs) do tab.Visible = false end
+	targetTab.Visible = true
+end)
+end
+
+createMenuButton("© حقوق SIMBA", Tabs.Home)
+createMenuButton("🎯 نظام الايم بوت (Aimbot)", Tabs.Combat)
+createMenuButton("👁️ كشف اللاعبين (ESP)", Tabs.EspTab)
+createMenuButton("👤 كل ميخص شخصيتك", Tabs.Player)
+createMenuButton("🎨 الوان شخصيه", Tabs.Colors)
+createMenuButton("🎮 لعبه والإضاءة", Tabs.Server)
+createMenuButton("⚠️ فريم الإزعاج والتحليق", Tabs.Annoy)
+createMenuButton("🚪 سكربتات الابواب", Tabs.Doors)
+createMenuButton("🔥 تخريب جديد حديث", Tabs.NewTroll)
+createMenuButton("👥 نسخ السكن", Tabs.CloneSkin)
+createMenuButton("🎵 اكواد الاغاني", Tabs.Codes)
+
+local InfoCard = Instance.new("Frame")
+InfoCard.Size = UDim2.new(1, -10, 0, 180)
+InfoCard.BackgroundColor3 = Color3.fromRGB(30, 8, 8)
+InfoCard.Parent = Tabs.Home
+
+local InfoCorner = Instance.new("UICorner")
+InfoCorner.CornerRadius = UDim.new(0, 12)
+InfoCorner.Parent = InfoCard
+
+local InfoStroke = Instance.new("UIStroke")
+InfoStroke.Thickness = 1.5
+InfoStroke.Color = Color3.fromRGB(255, 0, 0)
+InfoStroke.Parent = InfoCard
+
+local ProfileImg = Instance.new("ImageLabel")
+ProfileImg.Size = UDim2.new(0, 110, 0, 110)
+ProfileImg.Position = UDim2.new(0, 20, 0, 35)
+ProfileImg.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+ProfileImg.Image = Players:GetUserThumbnailAsync(LocalPlayer.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size100x100)
+ProfileImg.Parent = InfoCard
+
+local ImgCorner = Instance.new("UICorner")
+ImgCorner.CornerRadius = UDim.new(1, 0)
+ImgCorner.Parent = ProfileImg
+
+local WelcomeLabel = Instance.new("TextLabel")
+WelcomeLabel.Size = UDim2.new(1, -150, 1, -20)
+WelcomeLabel.Position = UDim2.new(0, 140, 0, 10)
+WelcomeLabel.BackgroundTransparency = 1
+WelcomeLabel.Font = Enum.Font.GothamBold
+WelcomeLabel.Text = "Welcome\n" .. LocalPlayer.Name .. "\n@" .. LocalPlayer.DisplayName .. "\nID: " .. LocalPlayer.UserId .. "\n\nحقوق مطور السكربت العظيم: سمبا\nSimbaTeam | Arabic Kings"
+WelcomeLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+WelcomeLabel.TextSize = 14
+WelcomeLabel.TextXAlignment = Enum.TextXAlignment.Left
+WelcomeLabel.Parent = InfoCard
+
+local AccountsFrame = Instance.new("Frame")
+AccountsFrame.Size = UDim2.new(1, -10, 0, 120)
+AccountsFrame.BackgroundColor3 = Color3.fromRGB(22, 6, 6)
+AccountsFrame.Parent = Tabs.Home
+
+local ACCorner = Instance.new("UICorner")
+ACCorner.CornerRadius = UDim.new(0, 10)
+ACCorner.Parent = AccountsFrame
+
+local ACTitle = Instance.new("TextLabel")
+ACTitle.Size = UDim2.new(1, 0, 0, 30)
+ACTitle.BackgroundTransparency = 1
+ACTitle.Font = Enum.Font.GothamBold
+ACTitle.Text = "حقوق حسابات مطور"
+ACTitle.TextColor3 = Color3.fromRGB(255, 0, 0)
+ACTitle.TextSize = 16
+ACTitle.Parent = AccountsFrame
+
+local TikTokRow = Instance.new("TextLabel")
+TikTokRow.Size = UDim2.new(1, -20, 0, 35)
+TikTokRow.Position = UDim2.new(0, 10, 0, 35)
+TikTokRow.BackgroundColor3 = Color3.fromRGB(35, 10, 10)
+TikTokRow.Font = Enum.Font.GothamBold
+TikTokRow.Text = " TikTok || تيك توك"
+TikTokRow.TextColor3 = Color3.fromRGB(255, 255, 255)
+TikTokRow.TextSize = 14
+TikTokRow.TextXAlignment = Enum.TextXAlignment.Left
+TikTokRow.Parent = AccountsFrame
+
+local RobloxRow = Instance.new("TextLabel")
+RobloxRow.Size = UDim2.new(1, -20, 0, 35)
+RobloxRow.Position = UDim2.new(0, 10, 0, 75)
+RobloxRow.BackgroundColor3 = Color3.fromRGB(35, 10, 10)
+RobloxRow.Font = Enum.Font.GothamBold
+RobloxRow.Text = " Roblox || روبلوكس"
+RobloxRow.TextColor3 = Color3.fromRGB(255, 255, 255)
+RobloxRow.TextSize = 14
+RobloxRow.TextXAlignment = Enum.TextXAlignment.Left
+RobloxRow.Parent = AccountsFrame
+
+local function createSectionTitle(parent, text)
+local lbl = Instance.new("TextLabel")
+lbl.Size = UDim2.new(1, 0, 0, 35)
+lbl.BackgroundTransparency = 1
+lbl.Font = Enum.Font.GothamBold
+lbl.Text = text
+lbl.TextColor3 = Color3.fromRGB(255, 40, 40)
+lbl.TextSize = 16
+lbl.TextXAlignment = Enum.TextXAlignment.Left
+lbl.Parent = parent
+end
+
+local function createInputRow(parent, labelText, placeholder, callback)
+local row = Instance.new("Frame")
+row.Size = UDim2.new(1, -10, 0, 50)
+row.BackgroundColor3 = Color3.fromRGB(22, 5, 5)
+row.Parent = parent
+
+local rc = Instance.new("UICorner")
+rc.CornerRadius = UDim.new(0, 8)
+rc.Parent = row
+
+local lbl = Instance.new("TextLabel")
+lbl.Size = UDim2.new(0, 180, 1, 0)
+lbl.Position = UDim2.new(0, 12, 0, 0)
+lbl.BackgroundTransparency = 1
+lbl.Font = Enum.Font.GothamBold
+lbl.Text = labelText
+lbl.TextColor3 = Color3.fromRGB(230, 230, 230)
+lbl.TextSize = 14
+lbl.TextXAlignment = Enum.TextXAlignment.Left
+lbl.Parent = row
+
+local box = Instance.new("TextBox")
+box.Size = UDim2.new(0, 230, 0, 34)
+box.Position = UDim2.new(1, -245, 0, 8)
+box.BackgroundColor3 = Color3.fromRGB(40, 10, 10)
+box.Font = Enum.Font.Gotham
+box.PlaceholderText = placeholder
+box.Text = ""
+box.TextColor3 = Color3.fromRGB(255, 255, 255)
+box.TextSize = 14
+box.Parent = row
+
+local c = Instance.new("UICorner")
+c.CornerRadius = UDim.new(0, 6)
+c.Parent = box
+
+local s = Instance.new("UIStroke")
+s.Thickness = 1
+s.Color = Color3.fromRGB(180, 0, 0)
+s.Parent = box
+
+box.FocusLost:Connect(function(enter)
+	callback(box.Text)
+end)
+end
+
+local function createSliderRow(parent, labelText, min, max, default, callback)
+local row = Instance.new("Frame")
+row.Size = UDim2.new(1, -10, 0, 50)
+row.BackgroundColor3 = Color3.fromRGB(22, 5, 5)
+row.Parent = parent
+
+local rc = Instance.new("UICorner")
+rc.CornerRadius = UDim.new(0, 8)
+rc.Parent = row
+
+local lbl = Instance.new("TextLabel")
+lbl.Size = UDim2.new(0, 150, 1, 0)
+lbl.Position = UDim2.new(0, 12, 0, 0)
+lbl.BackgroundTransparency = 1
+lbl.Font = Enum.Font.GothamBold
+lbl.Text = labelText
+lbl.TextColor3 = Color3.fromRGB(230, 230, 230)
+lbl.TextSize = 14
+lbl.TextXAlignment = Enum.TextXAlignment.Left
+lbl.Parent = row
+
+local valLabel = Instance.new("TextLabel")
+valLabel.Size = UDim2.new(0, 40, 1, 0)
+valLabel.Position = UDim2.new(0, 170, 0, 0)
+valLabel.BackgroundTransparency = 1
+valLabel.Font = Enum.Font.GothamBold
+valLabel.Text = tostring(default)
+valLabel.TextColor3 = Color3.fromRGB(255, 0, 0)
+valLabel.TextSize = 14
+valLabel.Parent = row
+
+local sliderBG = Instance.new("Frame")
+sliderBG.Size = UDim2.new(0, 220, 0, 6)
+sliderBG.Position = UDim2.new(1, -240, 0, 22)
+sliderBG.BackgroundColor3 = Color3.fromRGB(65, 15, 15)
+sliderBG.Parent = row
+
+local sCorner = Instance.new("UICorner")
+sCorner.CornerRadius = UDim.new(0, 3)
+sCorner.Parent = sliderBG
+
+local sliderFill = Instance.new("Frame")
+sliderFill.Size = UDim2.new((default - min) / (max - min), 0, 1, 0)
+sliderFill.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+sliderFill.Parent = sliderBG
+
+local sfCorner = Instance.new("UICorner")
+sfCorner.CornerRadius = UDim.new(0, 3)
+sfCorner.Parent = sliderFill
+
+local btn = Instance.new("TextButton")
+btn.Size = UDim2.new(0, 16, 0, 16)
+btn.Position = UDim2.new((default - min) / (max - min), -8, 0, -5)
+btn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+btn.Text = ""
+btn.Parent = sliderBG
+
+local bCorner = Instance.new("UICorner")
+bCorner.CornerRadius = UDim.new(1, 0)
+bCorner.Parent = btn
+
+local dragging = false
+btn.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		dragging = true
+	end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+	if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+		local relativeX = input.Position.X - sliderBG.AbsolutePosition.X
+		local percentage = math.clamp(relativeX / sliderBG.AbsoluteSize.X, 0, 1)
+		sliderFill.Size = UDim2.new(percentage, 0, 1, 0)
+		btn.Position = UDim2.new(percentage, -8, 0, -5)
+		local actualVal = math.floor(min + (max - min) * percentage)
+		valLabel.Text = tostring(actualVal)
+		callback(actualVal)
+	end
+end)
+
+UserInputService.InputEnded:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		dragging = false
+	end
+end)
+end
+
+local function createToggleRow(parent, labelText, default, callback)
+local row = Instance.new("Frame")
+row.Size = UDim2.new(1, -10, 0, 48)
+row.BackgroundColor3 = Color3.fromRGB(22, 5, 5)
+row.Parent = parent
+
+local rc = Instance.new("UICorner")
+rc.CornerRadius = UDim.new(0, 8)
+rc.Parent = row
+
+local lbl = Instance.new("TextLabel")
+lbl.Size = UDim2.new(0, 250, 1, 0)
+lbl.Position = UDim2.new(0, 12, 0, 0)
+lbl.BackgroundTransparency = 1
+lbl.Font = Enum.Font.GothamBold
+lbl.Text = labelText
+lbl.TextColor3 = Color3.fromRGB(230, 230, 230)
+lbl.TextSize = 14
+lbl.TextXAlignment = Enum.TextXAlignment.Left
+lbl.Parent = row
+
+local toggleBtn = Instance.new("TextButton")
+toggleBtn.Size = UDim2.new(0, 52, 0, 28)
+toggleBtn.Position = UDim2.new(1, -70, 0, 10)
+toggleBtn.BackgroundColor3 = default and Color3.fromRGB(255, 0, 0) or Color3.fromRGB(60, 15, 15)
+toggleBtn.Text = ""
+toggleBtn.Parent = row
+
+local tc = Instance.new("UICorner")
+tc.CornerRadius = UDim.new(0, 14)
+tc.Parent = toggleBtn
+
+local switch = Instance.new("Frame")
+switch.Size = UDim2.new(0, 22, 0, 22)
+switch.Position = default and UDim2.new(1, -25, 0, 3) or UDim2.new(0, 3, 0, 3)
+switch.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+switch.Parent = toggleBtn
+
+local sc = Instance.new("UICorner")
+sc.CornerRadius = UDim.new(1, 0)
+sc.Parent = switch
+
+local state = default
+toggleBtn.MouseButton1Click:Connect(function()
+	state = not state
+	toggleBtn.BackgroundColor3 = state and Color3.fromRGB(255, 0, 0) or Color3.fromRGB(60, 15, 15)
+	switch.Position = state and UDim2.new(1, -25, 0, 3) or UDim2.new(0, 3, 0, 3)
+	callback(state)
+end)
+end
+
+local function createActionRow(parent, labelText, descText, callback)
+local row = Instance.new("Frame")
+row.Size = UDim2.new(1, -10, 0, 55)
+row.BackgroundColor3 = Color3.fromRGB(22, 5, 5)
+row.Parent = parent
+
+local rc = Instance.new("UICorner")
+rc.CornerRadius = UDim.new(0, 8)
+rc.Parent = row
+
+local lbl = Instance.new("TextLabel")
+lbl.Size = UDim2.new(0, 250, 0, 25)
+lbl.Position = UDim2.new(0, 12, 0, 5)
+lbl.BackgroundTransparency = 1
+lbl.Font = Enum.Font.GothamBold
+lbl.Text = labelText
+lbl.TextColor3 = Color3.fromRGB(240, 240, 240)
+lbl.TextSize = 14
+lbl.TextXAlignment = Enum.TextXAlignment.Left
+lbl.Parent = row
+
+if descText and descText ~= "" then
+	local desc = Instance.new("TextLabel")
+	desc.Size = UDim2.new(0, 300, 0, 20)
+	desc.Position = UDim2.new(0, 12, 0, 28)
+	desc.BackgroundTransparency = 1
+	desc.Font = Enum.Font.Gotham
+	desc.Text = descText
+	desc.TextColor3 = Color3.fromRGB(150, 150, 150)
+	desc.TextSize = 11
+	desc.TextXAlignment = Enum.TextXAlignment.Left
+	desc.Parent = row
+end
+
+local actionBtn = Instance.new("TextButton")
+actionBtn.Size = UDim2.new(0, 44, 0, 44)
+actionBtn.Position = UDim2.new(1, -56, 0, 5)
+actionBtn.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+actionBtn.Font = Enum.Font.GothamBold
+actionBtn.Text = "☝️"
+actionBtn.TextColor3 = Color3.fromRGB(255, 0, 0)
+actionBtn.TextSize = 22
+actionBtn.Parent = row
+
+local ac = Instance.new("UICorner")
+ac.CornerRadius = UDim.new(1, 0)
+ac.Parent = actionBtn
+
+local as = Instance.new("UIStroke")
+as.Thickness = 1.5
+as.Color = Color3.fromRGB(180, 0, 0)
+as.Parent = actionBtn
+
+actionBtn.MouseButton1Click:Connect(callback)
+end
+
+local function getPlayerByPattern(text)
+text = text:lower()
+if #text >= 1 then
+for _, p in ipairs(Players:GetPlayers()) do
+if p.Name:lower():sub(1, #text) == text or (p.DisplayName and p.DisplayName:lower():sub(1, #text) == text) then
+return p
+end
+end
+end
+return nil
+end
+
+local AimbotEnabled = false
+local TeamCheck = false
+local WallBangEnabled = false
+local FOVRadius = 150
+local FOVVisible = false
+
+local FOVCircle = Drawing.new("Circle")
+FOVCircle.Color = Color3.fromRGB(255, 0, 0)
+FOVCircle.Thickness = 1.5
+FOVCircle.NumSides = 64
+FOVCircle.Filled = false
+FOVCircle.Transparency = 0.8
+
+RunService.RenderStepped:Connect(function()
+FOVCircle.Radius = FOVRadius
+FOVCircle.Visible = FOVVisible
+FOVCircle.Position = UserInputService:GetMouseLocation()
+end)
+
+local function getClosestPlayerToCursor()
+local closestPlayer = nil
+local shortestDistance = math.huge
+local mousePos = UserInputService:GetMouseLocation()
+
+for _, player in ipairs(Players:GetPlayers()) do
+	if player ~= LocalPlayer and player.Character then
+		local root = player.Character:FindFirstChild("HumanoidRootPart") or player.Character:FindFirstChild("Head")
+		local humanoid = player.Character:FindFirstChildOfClass("Humanoid")
+		
+		if root and humanoid and humanoid.Health > 0 then
+			if TeamCheck and player.Team == LocalPlayer.Team then continue end
+			
+			local screenPos, onScreen = Camera:WorldToViewportPoint(root.Position)
+			if onScreen or WallBangEnabled then
+				if not WallBangEnabled and not onScreen then continue end
+				
+				local distance = (Vector2.new(screenPos.X, screenPos.Y) - mousePos).Magnitude
+				if distance < shortestDistance and distance <= FOVRadius then
+					if not WallBangEnabled then
+						local rayParts = Camera:GetPartsObscuringTarget({Camera.CFrame.Position, root.Position}, {LocalPlayer.Character, player.Character})
+						if #rayParts > 0 then continue end
+					end
+					shortestDistance = distance
+					closestPlayer = player
+				end
+			end
+		end
+	end
+end
+return closestPlayer
+end
+
+RunService.RenderStepped:Connect(function()
+if AimbotEnabled then
+local target = getClosestPlayerToCursor()
+if target and target.Character then
+local aimPart = target.Character:FindFirstChild("Head") or target.Character:FindFirstChild("HumanoidRootPart")
+if aimPart then
+Camera.CFrame = CFrame.new(Camera.CFrame.Position, aimPart.Position)
+end
+end
+end
+end)
+
+createSectionTitle(Tabs.Combat, "إعدادات الايم بوت والمواجهة")
+createToggleRow(Tabs.Combat, "تفعيل الايم بوت (Aimbot)", false, function(state) AimbotEnabled = state end)
+createToggleRow(Tabs.Combat, "تفعيل الجدار المخترق (ضرب خلف الجدران)", false, function(state) WallBangEnabled = state end)
+createToggleRow(Tabs.Combat, "التحقق من الفريق (Team Check)", false, function(state) TeamCheck = state end)
+createToggleRow(Tabs.Combat, "إظهار دائرة الرؤية (Show FOV)", false, function(state) FOVVisible = state end)
+createSliderRow(Tabs.Combat, "نطاق دائرة الرؤية", 30, 500, 150, function(val) FOVRadius = val end)
+
+local EspActive = false
+local EspObjects = {}
+
+local function createEspForPlayer(player)
+if player == LocalPlayer then return end
+local box = Drawing.new("Square")
+box.Color = Color3.fromRGB(255, 0, 0)
+box.Thickness = 2
+box.Filled = false
+box.Transparency = 1
+box.Visible = false
+
+local conn
+conn = RunService.RenderStepped:Connect(function()
+	if EspActive and player.Character and player.Character:FindFirstChild("HumanoidRootPart") and player.Character:FindFirstChildOfClass("Humanoid") and player.Character:FindFirstChildOfClass("Humanoid").Health > 0 then
+		local root = player.Character.HumanoidRootPart
+		local textPos, onScreen = Camera:WorldToViewportPoint(root.Position)
+		
+		if onScreen then
+			local head = player.Character:FindFirstChild("Head")
+			local headPos = head and Camera:WorldToViewportPoint(head.Position) or textPos
+			local height = math.abs(textPos.Y - headPos.Y) * 2.5
+			local width = height * 0.65
+			
+			box.Size = Vector2.new(width, height)
+			box.Position = Vector2.new(textPos.X - width/2, textPos.Y - height/2)
+			box.Visible = true
+		else
+			box.Visible = false
+		end
+	else
+		box.Visible = false
+		if not EspActive then
+			box:Remove()
+			conn:Disconnect()
+		end
+	end
+end)
+table.insert(EspObjects, {box = box, conn = conn})
+end
+
+local function startEsp()
+EspActive = true
+for _, player in ipairs(Players:GetPlayers()) do
+createEspForPlayer(player)
+end
+end
+
+local function stopEsp()
+EspActive = false
+EspObjects = {}
+end
+
+Players.PlayerAdded:Connect(function(player)
+if EspActive then
+task.wait(1)
+createEspForPlayer(player)
+end
+end)
+
+local GodModeActive = false
+local godModeConn = nil
+
+local function enableGodMode()
+GodModeActive = true
+godModeConn = RunService.Heartbeat:Connect(function()
+local char = LocalPlayer.Character
+if char then
+local hum = char:FindFirstChildOfClass("Humanoid")
+if hum then
+hum.MaxHealth = math.huge
+hum.Health = math.huge
+end
+end
+end)
+end
+
+local function disableGodMode()
+GodModeActive = false
+if godModeConn then godModeConn:Disconnect() end
+local char = LocalPlayer.Character
+if char then
+local hum = char:FindFirstChildOfClass("Humanoid")
+if hum then
+hum.MaxHealth = 100
+hum.Health = 100
+end
+end
+end
+
+createSectionTitle(Tabs.EspTab, "إعدادات كشف الرؤية المحيطية")
+createToggleRow(Tabs.EspTab, "تفعيل كشف لاعبين باللون الأحمر (ESP)", false, function(state)
+if state then startEsp() else stopEsp() end
+end)
+createToggleRow(Tabs.EspTab, "تفعيل وضع عدم الموت المطلق (God Mode)", false, function(state)
+if state then enableGodMode() else disableGodMode() end
+end)
+
+createSectionTitle(Tabs.Player, "التحكم بالشخصية")
+createInputRow(Tabs.Player, "السرعه", "Input", function(val)
+local num = tonumber(val)
+if num and LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid") then
+LocalPlayer.Character:FindFirstChildOfClass("Humanoid").WalkSpeed = num
+end
+end)
+
+createInputRow(Tabs.Player, "القفز", "Input", function(val)
+local num = tonumber(val)
+if num and LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid") then
+LocalPlayer.Character:FindFirstChildOfClass("Humanoid").JumpPower = num
+end
+end)
+
+createInputRow(Tabs.Player, "بعد الشاشه (FOV)", "Input", function(val)
+local num = tonumber(val)
+if num then workspace.CurrentCamera.FieldOfView = num end
+end)
+
+local selfSpinSpeed = 0
+local selfSpinConn = nil
+createInputRow(Tabs.Player, "الدوران", "Input", function(val)
+local num = tonumber(val)
+if num then
+selfSpinSpeed = num
+if selfSpinConn then selfSpinConn:Disconnect() end
+if num > 0 then
+selfSpinConn = RunService.Heartbeat:Connect(function()
+if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+LocalPlayer.Character.HumanoidRootPart.CFrame = LocalPlayer.Character.HumanoidRootPart.CFrame * CFrame.Angles(0, math.rad(selfSpinSpeed), 0)
+end
+end)
+end
+end
+end)
+
+createSectionTitle(Tabs.Player, "إعدادات الأسماء")
+createInputRow(Tabs.Player, "الاسم الأول", "Input", function(val)
+if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+LocalPlayer.Character.Humanoid.DisplayName = val
+end
+end)
+createInputRow(Tabs.Player, "الاسم الثاني", "Input", function(val) end)
+createInputRow(Tabs.Player, "الاسم الثالث", "Input", function(val) end)
+
+createSectionTitle(Tabs.Colors, "تعديل المظهر اللوني")
+createToggleRow(Tabs.Colors, "شعر ملون", false, function(state) end)
+createToggleRow(Tabs.Colors, "تلوين البشرة RGB", false, function(state) end)
+createToggleRow(Tabs.Colors, "تفعيل نار تلقائية في السكن (Ahmed_Nokia)", false, function(state) end)
+createActionRow(Tabs.Colors, "تفعيل نار في اليد", "إشعال النيران بيدك الآن", function() end)
+
+createSectionTitle(Tabs.Server, "التحكم في البيئة والطقس")
+createInputRow(Tabs.Server, "اختر التيشرت Skybox FE", "اكتب الرقم أو المعرف", function(val) end)
+createActionRow(Tabs.Server, "اختراق السماء يظهر 🥶", "تغيير مظهر السماء الحالي للجميع محلياً", function() end)
+createActionRow(Tabs.Server, "الغاء اختراق السماء 🌃", "إعادة السماء إلى شكلها الطبيعي الأصلي", function() end)
+createSliderRow(Tabs.Server, "اختار سرعة دوران", 1, 100, 1, function(v) end)
+createToggleRow(Tabs.Server, "تشغيل الدوران", false, function(state) end)
+
+createSectionTitle(Tabs.Server, "فلاش يعمي السيرفر 🚨")
+createToggleRow(Tabs.Server, "فلاش يرمش الماب [V3]", false, function(state) end)
+createSliderRow(Tabs.Server, "سرعة الفلاش", 1, 50, 1, function(v) end)
+
+createSectionTitle(Tabs.Annoy, "التحليق حول لاعب")
+local annoyTargetBox = Instance.new("TextBox")
+annoyTargetBox.Size = UDim2.new(1, -10, 0, 40)
+annoyTargetBox.BackgroundColor3 = Color3.fromRGB(40, 10, 10)
+annoyTargetBox.Font = Enum.Font.Gotham
+annoyTargetBox.PlaceholderText = "ادخل اول 3 احرف فقط من الاسم"
+annoyTargetBox.Text = ""
+annoyTargetBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+annoyTargetBox.TextSize = 14
+annoyTargetBox.Parent = Tabs.Annoy
+
+local atbc = Instance.new("UICorner")
+atbc.CornerRadius = UDim.new(0, 6)
+atbc.Parent = annoyTargetBox
+
+local atbs = Instance.new("UIStroke")
+atbs.Thickness = 1.2
+atbs.Color = Color3.fromRGB(200, 0, 0)
+atbs.Parent = annoyTargetBox
+
+local orbitSpeed = 19
+local orbitHeight = 0
+local orbitRadius = 8
+local orbitEnabled = false
+local angle = 0
+
+createSliderRow(Tabs.Annoy, "سرعة الدوران", 1, 100, 19, function(v) orbitSpeed = v end)
+createSliderRow(Tabs.Annoy, "الارتفاع", -50, 50, 0, function(v) orbitHeight = v end)
+createSliderRow(Tabs.Annoy, "نصف القطر", 1, 50, 8, function(v) orbitRadius = v end)
+
+local danceTrack = nil
+local danceAnim = Instance.new("Animation")
+danceAnim.AnimationId = "rbxassetid://5938365243"
+
+local function stopDance()
+if danceTrack then danceTrack:Stop() danceTrack:Destroy() danceTrack = nil end
+end
+
+createToggleRow(Tabs.Annoy, "تشغيل الدوران", false, function(state)
+orbitEnabled = state
+if state then
+stopDance()
+local myChar = LocalPlayer.Character
+if myChar and myChar:FindFirstChildOfClass("Humanoid") then
+danceTrack = myChar:FindFirstChildOfClass("Humanoid"):LoadAnimation(danceAnim)
+danceTrack.Looped = true
+danceTrack:Play()
+end
+else
+stopDance()
+end
+end)
+
+createSectionTitle(Tabs.Annoy, "نظام التنقل المتقدم")
+local isAutoTeleport = false
+local isCamFollow = false
+createToggleRow(Tabs.Annoy, "تنقل تلقائي", false, function(state) isAutoTeleport = state end)
+createToggleRow(Tabs.Annoy, "متابعة بالكاميرا", false, function(state) isCamFollow = state end)
+
+local SpamChatActive = false
+local spamText = "SIMBA TEAM ON TOP! 🦁🔥"
+local spamDelay = 1.0
+
+task.spawn(function()
+while true do
+task.wait(spamDelay)
+if SpamChatActive then
+local chatService = game:GetService("TextChatService")
+if chatService and chatService.ChatInputBarConfiguration and chatService.ChatInputBarConfiguration.TargetTextChannel then
+chatService.ChatInputBarConfiguration.TargetTextChannel:SendAsync(spamText)
+else
+local replicatedStorage = game:GetService("ReplicatedStorage")
+local defaultChatSystemChatEvents = replicatedStorage:FindFirstChild("DefaultChatSystemChatEvents")
+if defaultChatSystemChatEvents then
+local sayMessageRequest = defaultChatSystemChatEvents:FindFirstChild("SayMessageRequest")
+if sayMessageRequest and sayMessageRequest:IsA("RemoteEvent") then
+sayMessageRequest:FireServer(spamText, "All")
+end
+end
+end
+end
+end
+end)  
+
+local ScreenShakeActive = false
+task.spawn(function()
+while true do
+RunService.RenderStepped:Wait()
+if ScreenShakeActive then
+local x = math.random(-100, 100) / 100
+local y = math.random(-100, 100) / 100
+local z = math.random(-100, 100) / 100
+Camera.CFrame = Camera.CFrame * CFrame.new(x, y, z)
+end
+end
+end)
+
+local LagSimulationActive = false
+createSectionTitle(Tabs.Annoy, "إضافات إزعاج وتخريب مضافة حديثاً")
+createToggleRow(Tabs.Annoy, "سبام شات تلقائي سـمبـا", false, function(state) SpamChatActive = state end)
+createInputRow(Tabs.Annoy, "نص السبام", "اكتب النص المراد تكراره", function(val) if val ~= "" then spamText = val end end)
+createSliderRow(Tabs.Annoy, "سرعة تكرار الشات (ثواني)", 1, 10, 1, function(v) spamDelay = v end)
+createToggleRow(Tabs.Annoy, "هز الكاميرا وجنون الشاشة (Screen Shake)", false, function(state) ScreenShakeActive = state end)
+createToggleRow(Tabs.Annoy, "تفعيل حماية ضد الطرد من المطورين محلياً", false, function(state) end)
+
+createSectionTitle(Tabs.Doors, "سكربتات الابواب")
+createActionRow(Tabs.Doors, "هالة ابواب [V3] 🌪️", "تدوير الاجزاء المتحركة الخاصة بالأبواب", function() end)
+createActionRow(Tabs.Doors, "سكربت تخريب ابواب", "اكتب هنا اسم لاعب وشغل اذا نا صار شي فعل طيران وجمع ابواب", function() end)
+createSectionTitle(Tabs.Doors, "الكوارث 🌋")
+createSectionTitle(Tabs.Doors, "اعصار السفينة 🔥")
+createToggleRow(Tabs.Doors, "سفينة ترجع ام السيرفر ⚠️ [MUITO OP]", false, function(state) end)
+
+createSectionTitle(Tabs.NewTroll, "تخريب جديد حديث اقوى شي ممكن")
+createInputRow(Tabs.NewTroll, "الاستهداف", "اختر اللاعب المراد استهدافه", function(val) end)
+createActionRow(Tabs.NewTroll, "تحديث قائمة اللاعبين", "إعادة جلب ومزامنة سيرفر اللعبة بالكامل", function() end)
+createInputRow(Tabs.NewTroll, "طريقة القتل", "اختر نوع أو وسيلة الإقصاء", function(val) end)
+createActionRow(Tabs.NewTroll, "قتل باند بيت", "إقصاء فوري عبر ثغرة المنزل المتقدمة", function() end)
+createActionRow(Tabs.NewTroll, "قتل", "إرسال أمر التصفية الفورية للاعب المستهدف", function() end)
+createActionRow(Tabs.NewTroll, "سحب", "جلب اللاعب المستهدف إلى موقعك الحالي مباشرة", function() end)
+createActionRow(Tabs.NewTroll, "انتقال", "التنقل الفوري إلى موقع اللاعب المستهدف", function() end)
+createToggleRow(Tabs.NewTroll, "مشاهدة", false, function(state) end)
+createToggleRow(Tabs.NewTroll, "تطيير تلقائي بالاداة اللي اختاريتها", false, function(state) end)
+createSectionTitle(Tabs.NewTroll, "الفلنق ب نقرة")
+createToggleRow(Tabs.NewTroll, "تطيير ابواب ب ضغطة", false, function(state) end)
+
+createSectionTitle(Tabs.CloneSkin, "نسخ السكن الفوري")
+local cloneTargetInput = ""
+createInputRow(Tabs.CloneSkin, "اختار لاعب", "اكتب اسم الضحية هنا لنسخ مظهره", function(val)
+cloneTargetInput = val
+end)
+
+createActionRow(Tabs.CloneSkin, "نسخ السكن 👤", "تطبيق ملابس وملحقات اللاعب المستهدف عليك الآن", function()
+local target = getPlayerByPattern(cloneTargetInput)
+if target and target.Character and LocalPlayer.Character then
+for _, v in ipairs(LocalPlayer.Character:GetChildren()) do
+if v:IsA("Shirt") or v:IsA("Pants") or v:IsA("BodyColors") or v:IsA("Accessory") or v:IsA("ShirtGraphic") then
+v:Destroy()
+end
+end
+for _, v in ipairs(target.Character:GetChildren()) do
+if v:IsA("Shirt") or v:IsA("Pants") or v:IsA("BodyColors") or v:IsA("ShirtGraphic") then
+v:Clone().Parent = LocalPlayer.Character
+elseif v:IsA("Accessory") then
+v:Clone().Parent = LocalPlayer.Character
+end
+end
+end
+end)
+
+createActionRow(Tabs.CloneSkin, "نسخ سكن لاعب قريب", "البحث تلقائياً عن أقرب شخص ونسخ مظهره", function()
+local closestPlayer = nil
+local shortestDistance = math.huge
+if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+local myPos = LocalPlayer.Character.HumanoidRootPart.Position
+for _, p in ipairs(Players:GetPlayers()) do
+if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+local dist = (p.Character.HumanoidRootPart.Position - myPos).Magnitude
+if dist < shortestDistance then
+shortestDistance = dist
+closestPlayer = p
+end
+end
+end
+end
+if closestPlayer and closestPlayer.Character then
+for _, v in ipairs(LocalPlayer.Character:GetChildren()) do
+if v:IsA("Shirt") or v:IsA("Pants") or v:IsA("BodyColors") or v:IsA("Accessory") or v:IsA("ShirtGraphic") then
+v:Destroy()
+end
+end
+for _, v in ipairs(closestPlayer.Character:GetChildren()) do
+if v:IsA("Shirt") or v:IsA("Pants") or v:IsA("BodyColors") or v:IsA("Accessory") or v:IsA("ShirtGraphic") then
+v:Clone().Parent = LocalPlayer.Character
+end
+end
+end
+end)
+
+createActionRow(Tabs.CloneSkin, "نسخ لاعب عشوائي", "اختيار عشوائي تماماً من السيرفر لنسخ شكله", function()
+local allPlayers = Players:GetPlayers()
+local available = {}
+for _, p in ipairs(allPlayers) do
+if p ~= LocalPlayer and p.Character then table.insert(available, p) end
+end
+if #available > 0 then
+local randomPlayer = available[math.random(1, #available)]
+if randomPlayer and randomPlayer.Character then
+for _, v in ipairs(LocalPlayer.Character:GetChildren()) do
+if v:IsA("Shirt") or v:IsA("Pants") or v:IsA("BodyColors") or v:IsA("Accessory") or v:IsA("ShirtGraphic") then
+v:Destroy()
+end
+end
+for _, v in ipairs(randomPlayer.Character:GetChildren()) do
+if v:IsA("Shirt") or v:IsA("Pants") or v:IsA("BodyColors") or v:IsA("Accessory") or v:IsA("ShirtGraphic") then
+v:Clone().Parent = LocalPlayer.Character
+end
+end
+end
+end
+end)
+
+createToggleRow(Tabs.CloneSkin, "اختفاء 👻 (سكن مخفي حقيقي)", false, function(state)
+if LocalPlayer.Character then
+for _, v in ipairs(LocalPlayer.Character:GetDescendants()) do
+if v:IsA("BasePart") or v:IsA("Decal") then
+v.Transparency = state and 1 or 0
+end
+end
+end
+end)
+
+createSectionTitle(Tabs.Codes, "ادخل كود الأغنية")
+createInputRow(Tabs.Codes, "ادخل ID فقط", "07207502 :مثل اكتب هنا", function(val) if val ~= "" then playAudioID(val) end end)
+createActionRow(Tabs.Codes, "تشغيل ⭐️", "بدء تشغيل معرّف الصوت المدخل حالياً", function() end)
+createActionRow(Tabs.Codes, "إيقاف الموسيقى الحالية ✕", "كتم الصوت وإيقاف جميع الأغاني المشغلة", function() stopAudio() end)
+
+createSectionTitle(Tabs.Codes, "أغاني المطور المضافة حديثاً 🎵")
+createActionRow(Tabs.Codes, "تشغيل أغنية أولى (70508973938552) ⭐️", "اضغط للتشغيل الفوري للأغنية المطلوبة", function() playAudioID("70508973938552") end)
+createActionRow(Tabs.Codes, "تشغيل أغنية ثانية (79972207177096) ⭐️", "اضغط للتشغيل الفوري للأغنية المطلوبة", function() playAudioID("79972207177096") end)
+createActionRow(Tabs.Codes, "تشغيل أغنية ثالثة (104566902282574) ⭐️", "اضغط للتشغيل الفوري للأغنية المطلوبة", function() playAudioID("104566902282574") end)
+createActionRow(Tabs.Codes, "تشغيل أغنية رابعة (81985148349126) ⭐️", "اضغط للتشغيل الفوري للأغنية المطلوبة", function() playAudioID("81985148349126") end)
+
+createSectionTitle(Tabs.Codes, "عراقيات 🎵")
+createActionRow(Tabs.Codes, "عفت كلبي ⭐️", "تشغيل كود الأغنية المحددة", function() end)
+createActionRow(Tabs.Codes, "ما نريدك ⭐️", "تشغيل كود الأغنية المحددة", function() end)
+createActionRow(Tabs.Codes, "العراقي لو نزل ⭐️", "تشغيل كود الأغنية المحددة", function() end)
+createActionRow(Tabs.Codes, "كل عقلك تحجي ⭐️", "تشغيل كود الأغنية المحددة", function() end)
+createActionRow(Tabs.Codes, "ما اريدك تهواني ⭐️", "تشغيل كود الأغنية المحددة", function() end)
+createActionRow(Tabs.Codes, "جاي انساك ⭐️", "تشغيل كود الأغنية المحددة", function() end)
+createActionRow(Tabs.Codes, "نجوم الدنيا ⭐️", "تشغيل كود الأغنية المحددة", function() end)
+
+RunService.RenderStepped:Connect(function()
+local target = getPlayerByPattern(annoyTargetBox.Text)
+if not target or target == LocalPlayer then return end
+
+local targetChar = target.Character
+local myChar = LocalPlayer.Character
+
+if targetChar and myChar then
+	local targetRoot = targetChar:FindFirstChild("HumanoidRootPart")
+	local myRoot = myChar:FindFirstChild("HumanoidRootPart")
+	
+	if targetRoot and myRoot then
+		if orbitEnabled then
+			if danceTrack and not danceTrack.IsPlaying then danceTrack:Play() end
+			angle = angle + math.rad(orbitSpeed)
+			local offset = Vector3.new(math.sin(angle) * orbitRadius, orbitHeight, math.cos(angle) * orbitRadius)
+			myRoot.CFrame = CFrame.new(targetRoot.Position + offset, targetRoot.Position)
+		elseif isAutoTeleport then
+			myRoot.CFrame = targetRoot.CFrame * CFrame.new(0, 0, 1.5)
+		end
+		
+		if isCamFollow then
+			workspace.CurrentCamera.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.Position, targetRoot.Position)
+		end
+	end
+end
+end)
+
+FingerprintBtn.MouseButton1Click:Connect(function()
+LockFrame.Visible = false
+MainFrame.Visible = true
+ToggleIcon.Visible = true
+createBillboard()
+end)
+
+ToggleIcon.MouseButton1Click:Connect(function()
+MainFrame.Visible = not MainFrame.Visible
+end)
+
+local isMinimized = false
+MinimizeBtn.MouseButton1Click:Connect(function()
+isMinimized = not isMinimized
+if isMinimized then
+Container.Visible = false
+Sidebar.Visible = false
+MainFrame.Size = UDim2.new(0, 860, 0, 55)
+else
+MainFrame.Size = UDim2.new(0, 860, 0, 570)
+Container.Visible = true
+Sidebar.Visible = true
+end
+end)
+
+CloseBtn.MouseButton1Click:Connect(function()
+ScreenGui:Destroy()
+if selfSpinConn then selfSpinConn:Disconnect() end
+if godModeConn then godModeConn:Disconnect() end
+stopAudio()
+stopEsp()
+stopDance()
+end)
